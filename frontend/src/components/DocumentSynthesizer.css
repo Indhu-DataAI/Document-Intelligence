@@ -1,0 +1,267 @@
+.synthesizer-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.synthesizer-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.description {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.synthesis-options {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.option-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.option-group label {
+  font-weight: 500;
+  color: #555;
+  min-width: 120px;
+}
+
+.synthesis-selector {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.synthesis-selector:focus {
+  outline: none;
+  border-color: #2196F3;
+}
+
+.document-selection {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.document-selection h3 {
+  margin-top: 0;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.no-documents {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 20px;
+}
+
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.document-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.document-card:hover {
+  border-color: #2196F3;
+  background: #f0f8ff;
+}
+
+.document-card.selected {
+  border-color: #4CAF50;
+  background: #e8f5e9;
+}
+
+.document-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.document-name {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.document-id {
+  font-size: 12px;
+  color: #666;
+}
+
+.selection-indicator {
+  font-size: 20px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.document-card.selected .selection-indicator {
+  color: #4CAF50;
+}
+
+.document-card:not(.selected) .selection-indicator {
+  color: #ccc;
+}
+
+.selected-summary {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #666;
+  font-size: 14px;
+}
+
+.synthesize-btn {
+  display: block;
+  margin: 0 auto;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-bottom: 20px;
+}
+
+.synthesize-btn:hover:not(:disabled) {
+  background: #45a049;
+}
+
+.synthesize-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border-left: 4px solid #c62828;
+  text-align: center;
+}
+
+.synthesis-result {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #4CAF50;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.result-header h3 {
+  color: #4CAF50;
+  margin: 0 0 5px 0;
+}
+
+.result-header p {
+  color: #666;
+  margin: 0;
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 500;
+  color: #555;
+}
+
+.value {
+  color: #333;
+  text-transform: capitalize;
+}
+
+.download-btn {
+  display: block;
+  margin: 0 auto;
+  background: #2196F3;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.download-btn:hover {
+  background: #1976D2;
+}
+
+@media (max-width: 768px) {
+  .document-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .option-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .option-group label {
+    min-width: auto;
+  }
+  
+  .synthesis-selector {
+    width: 100%;
+  }
+}
